@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MantleWrapped AI — Your On-Chain Story</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <circle cx="15" cy="15" r="13" stroke="url(#hgrad)" stroke-width="2" fill="none"/>
+            <path d="M10 15.5c1.5-4 3.5-6 5-6s3.5 2 5 6c-1.5 4-3.5 6-5 6s-3.5-2-5-6z" stroke="url(#hgrad)" stroke-width="1.5" fill="url(#hgrad)" fill-opacity="0.15"/>
+            <circle cx="15" cy="15.5" r="2.5" fill="url(#hgrad)"/>
+            <line x1="2" y1="15.5" x2="28" y2="15.5" stroke="url(#hgrad)" stroke-width="1" opacity="0.3"/>
+            <defs>
+              <linearGradient id="hgrad" x1="0" y1="0" x2="30" y2="30">
+                <stop offset="0%" stop-color="#ff6b9d"/>
+                <stop offset="100%" stop-color="#ffa64d"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">MantleWrapped</span>
+          <span class="logo-ai">AI</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <select id="networkSelect" class="network-select">
+        <option value="mainnet">Mantle Mainnet</option>
+        <option value="sepolia">Mantle Sepolia</option>
+      </select>
+      <button id="connectWallet" class="btn-wallet">
+        <span class="wallet-dot"></span>
+        Connect Wallet
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero Section (shown before analysis) -->
+    <section id="heroSection" class="hero">
+      <div class="hero-badge">Powered by AI + Mantle Network</div>
+      <h1 class="hero-title">
+        Unwrap Your<br>
+        <span class="gradient-text">Mantle Journey</span>
+      </h1>
+      <p class="hero-desc">
+        Like Spotify Wrapped, but for your wallet. Connect your wallet and let AI tell the story of your on-chain activity on Mantle Network.
+      </p>
+
+      <div class="hero-input-group">
+        <div class="input-wrapper">
+          <input type="text" id="addressInput" class="address-input" placeholder="0x... or connect wallet above" />
+          <button id="pasteBtn" class="btn-paste" onclick="pasteAddress()">Paste</button>
+        </div>
+        <button id="analyzeBtn" class="btn-analyze" onclick="handleAnalyze()">
+          <span class="btn-icon-spark">&#10024;</span> Generate My Wrapped
+        </button>
+      </div>
+
+      <div class="hero-features">
+        <div class="feature-chip"><span>&#128202;</span> On-Chain Analytics</div>
+        <div class="feature-chip"><span>&#129302;</span> AI Personality</div>
+        <div class="feature-chip"><span>&#128640;</span> Mantle Insights</div>
+        <div class="feature-chip"><span>&#127912;</span> Shareable Card</div>
+      </div>
+    </section>
+
+    <!-- Loading Section -->
+    <section id="loadingSection" class="loading-section hidden">
+      <div class="loading-card">
+        <div class="loading-spinner-large"></div>
+        <h2>Unwrapping Your Journey...</h2>
+        <p id="loadingStep" class="loading-step">Fetching on-chain data from Mantle...</p>
+        <div class="loading-steps">
+          <div class="step" id="step1"><span class="step-dot active"></span> Fetching transactions</div>
+          <div class="step" id="step2"><span class="step-dot"></span> Analyzing activity</div>
+          <div class="step" id="step3"><span class="step-dot"></span> AI generating your story</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results hidden">
+      <!-- Personality Card -->
+      <div class="wrapped-card" id="wrappedCard">
+        <div class="card-header">
+          <div class="card-badge">MantleWrapped AI 2025</div>
+          <div class="card-address" id="cardAddress"></div>
+        </div>
+
+        <div class="personality-section">
+          <div class="personality-emoji" id="personalityEmoji"></div>
+          <h1 class="personality-title" id="personalityTitle"></h1>
+          <p class="personality-desc" id="personalityDesc"></p>
+        </div>
+
+        <div class="mantle-score">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none"/>
+              <circle id="scoreCircle" cx="60" cy="60" r="52" stroke="url(#scoreGrad)" stroke-width="8" fill="none"
+                stroke-dasharray="327" stroke-dashoffset="327" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6b9d"/>
+                  <stop offset="100%" stop-color="#ffa64d"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-value" id="scoreValue">0</div>
+          </div>
+          <div class="score-label" id="scoreLabel"></div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card-footer">
+          <span>&#9889; Mantle Network</span>
+        </div>
+      </div>
+
+      <!-- Narrative Section -->
+      <div class="narrative-card">
+        <h2 class="section-title">&#128214; Your Mantle Story</h2>
+        <div class="narrative-text" id="narrativeText"></div>
+      </div>
+
+      <!-- Fun Facts -->
+      <div class="facts-card">
+        <h2 class="section-title">&#127775; Fun Facts</h2>
+        <div class="facts-list" id="factsList"></div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="highlights-card">
+        <h2 class="section-title">&#128293; Highlights</h2>
+        <div class="highlights-list" id="highlightsList"></div>
+      </div>
+
+      <!-- Activity Chart -->
+      <div class="chart-card">
+        <h2 class="section-title">&#128200; Monthly Activity</h2>
+        <div class="chart-container" id="chartContainer"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-bar">
+        <button class="btn-action" onclick="handleAnalyze()">
+          &#128260; Generate Again
+        </button>
+        <button class="btn-action btn-download" onclick="downloadCard()">
+          &#128190; Save Image
+        </button>
+        <button class="btn-action btn-share" onclick="shareToX()">
+          &#128424; Share to X
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>Built with AI for <strong>Mantle Network</strong></span>
+    <span class="network-badge">
+      <span class="network-dot"></span>
+      <span id="footerNetwork">Mantle Mainnet</span>
+    </span>
+    <span>MantleWrapped AI v1.0</span>
+  </footer>
+
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
